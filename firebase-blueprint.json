@@ -1,0 +1,245 @@
+{
+  "entities": {
+    "AdminRegistry": {
+      "title": "AdminRegistry",
+      "description": "Trusted administrator membership registry keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "grantedBy": { "type": "string", "maxLength": 128 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "grantedBy", "grantedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile and account status (PII restricted to owner and admin).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin", "manager", "technician", "staff"] },
+        "status": { "type": "string", "enum": ["active", "disabled"] },
+        "department": { "type": "string", "maxLength": 100 },
+        "branchId": { "type": "string", "maxLength": 128 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "lastResetRequestedAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "status", "createdAt", "updatedAt"]
+    },
+    "RoleDefinition": {
+      "title": "RoleDefinition",
+      "description": "Role-based access control definitions per menu and action.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 80 },
+        "nameKm": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 240 },
+        "permissions": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "nameKm", "description", "permissions", "updatedAt"]
+    },
+    "InventoryItem": {
+      "title": "InventoryItem",
+      "description": "IT assets, accessories/consumables, and software licenses.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "itemType": { "type": "string", "enum": ["asset", "accessory", "license"] },
+        "assetTag": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "maxLength": 160 },
+        "categoryId": { "type": "string", "maxLength": 128 },
+        "brandId": { "type": "string", "maxLength": 128 },
+        "vendorId": { "type": "string", "maxLength": 128 },
+        "branchId": { "type": "string", "maxLength": 128 },
+        "serialNumber": { "type": "string", "maxLength": 100 },
+        "model": { "type": "string", "maxLength": 120 },
+        "quantity": { "type": "number" },
+        "minStock": { "type": "number" },
+        "unit": { "type": "string", "maxLength": 40 },
+        "assignedTo": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["available", "assigned", "low_stock", "repair", "disposed", "archived"] },
+        "purchaseDate": { "type": "string", "maxLength": 32 },
+        "warrantyExpiry": { "type": "string", "maxLength": 32 },
+        "licenseKey": { "type": "string", "maxLength": 160 },
+        "totalSeats": { "type": "number" },
+        "usedSeats": { "type": "number" },
+        "unitCost": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "archived": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "itemType", "assetTag", "name", "quantity", "minStock", "status", "archived", "createdBy", "createdAt", "updatedAt"]
+    },
+    "TransactionRecord": {
+      "title": "TransactionRecord",
+      "description": "Stock movement transactions: in, out/assign, return, transfer, repair, disposal.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "txCode": { "type": "string", "maxLength": 64 },
+        "type": { "type": "string", "enum": ["stock_in", "stock_out", "return", "transfer", "repair", "disposal"] },
+        "itemId": { "type": "string", "maxLength": 128 },
+        "itemName": { "type": "string", "maxLength": 160 },
+        "assetTag": { "type": "string", "maxLength": 64 },
+        "quantity": { "type": "number" },
+        "fromBranchId": { "type": "string", "maxLength": 128 },
+        "toBranchId": { "type": "string", "maxLength": 128 },
+        "staffId": { "type": "string", "maxLength": 128 },
+        "staffName": { "type": "string", "maxLength": 120 },
+        "vendorId": { "type": "string", "maxLength": 128 },
+        "unitCost": { "type": "number" },
+        "referenceNo": { "type": "string", "maxLength": 80 },
+        "reason": { "type": "string", "maxLength": 400 },
+        "status": { "type": "string", "enum": ["completed", "cancelled"] },
+        "cancelReason": { "type": "string", "maxLength": 400 },
+        "editReason": { "type": "string", "maxLength": 400 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdByName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "txCode", "type", "itemId", "itemName", "assetTag", "quantity", "status", "createdBy", "createdByName", "createdAt", "updatedAt"]
+    },
+    "StockRequest": {
+      "title": "StockRequest",
+      "description": "Equipment/consumable/license request and multi-step approval workflow.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reqCode": { "type": "string", "maxLength": 64 },
+        "requesterId": { "type": "string", "maxLength": 128 },
+        "requesterName": { "type": "string", "maxLength": 120 },
+        "branchId": { "type": "string", "maxLength": 128 },
+        "itemType": { "type": "string", "enum": ["asset", "accessory", "license"] },
+        "itemName": { "type": "string", "maxLength": 160 },
+        "itemId": { "type": "string", "maxLength": 128 },
+        "quantity": { "type": "number" },
+        "justification": { "type": "string", "maxLength": 500 },
+        "currentStep": { "type": "number" },
+        "totalSteps": { "type": "number" },
+        "approverName": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected", "fulfilled"] },
+        "decisionNote": { "type": "string", "maxLength": 400 },
+        "decidedBy": { "type": "string", "maxLength": 128 },
+        "decidedAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "reqCode", "requesterId", "requesterName", "itemType", "itemName", "quantity", "justification", "currentStep", "totalSteps", "status", "createdAt", "updatedAt"]
+    },
+    "StockCountSession": {
+      "title": "StockCountSession",
+      "description": "Physical inventory stock count reconciliation session.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "countCode": { "type": "string", "maxLength": 64 },
+        "branchId": { "type": "string", "maxLength": 128 },
+        "countDate": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["draft", "completed"] },
+        "totalItems": { "type": "number" },
+        "matchedItems": { "type": "number" },
+        "varianceItems": { "type": "number" },
+        "items": { "type": "array" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdByName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "countCode", "countDate", "status", "totalItems", "matchedItems", "varianceItems", "items", "createdBy", "createdByName", "createdAt", "updatedAt"]
+    },
+    "MasterDataEntry": {
+      "title": "MasterDataEntry",
+      "description": "Master reference entries for Category, Brand, Vendor, Branch, and Staff.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "kind": { "type": "string", "enum": ["category", "brand", "vendor", "branch", "staff"] },
+        "code": { "type": "string", "maxLength": 40 },
+        "name": { "type": "string", "maxLength": 140 },
+        "nameKm": { "type": "string", "maxLength": 140 },
+        "contact": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "location": { "type": "string", "maxLength": 160 },
+        "department": { "type": "string", "maxLength": 100 },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "kind", "code", "name", "status", "createdAt", "updatedAt"]
+    },
+    "SystemSettings": {
+      "title": "SystemSettings",
+      "description": "System-wide configuration including asset tag format, minimum stock, notification flags, and workflow steps.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "companyName": { "type": "string", "maxLength": 140 },
+        "assetTagPrefix": { "type": "string", "maxLength": 20 },
+        "assetTagDigits": { "type": "number" },
+        "defaultMinStock": { "type": "number" },
+        "warrantyAlertDays": { "type": "number" },
+        "notifyLowStock": { "type": "boolean" },
+        "notifyWarranty": { "type": "boolean" },
+        "notifyApproval": { "type": "boolean" },
+        "requireApproval": { "type": "boolean" },
+        "steps": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Append-only system audit trail (read-only for Admin).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorId": { "type": "string", "maxLength": 128 },
+        "actorName": { "type": "string", "maxLength": 120 },
+        "actorEmail": { "type": "string", "maxLength": 160 },
+        "action": { "type": "string", "maxLength": 64 },
+        "module": { "type": "string", "maxLength": 64 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "targetLabel": { "type": "string", "maxLength": 160 },
+        "details": { "type": "string", "maxLength": 500 },
+        "reason": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "actorId", "actorName", "actorEmail", "action", "module", "targetId", "targetLabel", "details", "createdAt"]
+    },
+    "MetaSeed": {
+      "title": "MetaSeed",
+      "description": "Sentinel flag to prevent duplicate sample data seeding.",
+      "type": "object",
+      "properties": {
+        "seeded": { "type": "boolean" },
+        "seededBy": { "type": "string", "maxLength": 128 },
+        "seededAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["seeded", "seededBy", "seededAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": { "schema": { "$ref": "#/entities/AdminRegistry" }, "description": "Admin UID registry" },
+    "/users/{uid}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "User profiles and RBAC role assignments" },
+    "/roles/{roleId}": { "schema": { "$ref": "#/entities/RoleDefinition" }, "description": "Menu and action permissions matrix" },
+    "/inventory/{itemId}": { "schema": { "$ref": "#/entities/InventoryItem" }, "description": "Assets, accessories/consumables, and software licenses" },
+    "/transactions/{txId}": { "schema": { "$ref": "#/entities/TransactionRecord" }, "description": "Stock movement history" },
+    "/requests/{reqId}": { "schema": { "$ref": "#/entities/StockRequest" }, "description": "Requests and multi-step approvals" },
+    "/stockCounts/{countId}": { "schema": { "$ref": "#/entities/StockCountSession" }, "description": "Physical stock count sessions" },
+    "/masterData/{docId}": { "schema": { "$ref": "#/entities/MasterDataEntry" }, "description": "Categories, brands, vendors, branches, and staff" },
+    "/settings/{settingId}": { "schema": { "$ref": "#/entities/SystemSettings" }, "description": "System and workflow settings" },
+    "/auditLogs/{logId}": { "schema": { "$ref": "#/entities/AuditLog" }, "description": "Append-only read-only audit logs" },
+    "/meta/{docId}": { "schema": { "$ref": "#/entities/MetaSeed" }, "description": "Seed sentinel document" }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "IT Stock Management System",
+  "description": "Enterprise IT asset, accessory, software license, transaction, approval, stock count, and admin management system with bilingual Khmer and English support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
